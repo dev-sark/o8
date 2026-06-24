@@ -1,0 +1,99 @@
+/* ============================================================
+   O8 Media — global styles
+   Layout lives in inline style objects on each component (a 1:1
+   port of the original design). This file only carries the bits
+   inline styles can't express: resets, fonts, @keyframes, and
+   :hover / :focus states (applied via the o8-* helper classes).
+   ============================================================ */
+
+:root {
+  --accent: #ee1c25;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b0b0b;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent, #ee1c25);
+  color: #fff;
+}
+
+/* ---- interaction states (override inline base styles) ---- */
+.o8-navlink:hover {
+  color: var(--accent, #ee1c25) !important;
+}
+.o8-btn-accent:hover {
+  background: #ff2d37 !important;
+}
+.o8-btn-ghost:hover {
+  border-color: #fff !important;
+}
+.o8-btn-glass:hover {
+  border-color: #fff !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+.o8-svc:hover {
+  transform: translateY(-6px) !important;
+  border-color: var(--accent, #ee1c25) !important;
+}
+.o8-field:focus {
+  border-color: var(--accent, #ee1c25) !important;
+}
+.o8-footlink:hover,
+.o8-contactlink:hover {
+  color: var(--accent, #ee1c25) !important;
+}
+.o8-close:hover {
+  color: var(--accent, #ee1c25) !important;
+}
+.o8-reset:hover {
+  border-color: #fff !important;
+}
+.o8-playlink:hover {
+  opacity: 0.9 !important;
+}
+
+/* ---- keyframes (ported verbatim from the design) ---- */
+@keyframes o8marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes o8spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes o8bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes o8fade {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes o8pulse {
+  0% { transform: scale(0.82); opacity: 0.75; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes o8blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+@keyframes o8play {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
